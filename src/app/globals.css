@@ -3805,3 +3805,35 @@ a.episode-tag:hover {
   color: var(--color-accent);
   text-decoration: underline;
 }
+
+/* 季節飾り(クリスマス等)。装飾のみで動かさない。 */
+.pot-decor {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pot-decor--garland {
+  top: 158px;
+  left: 20px;
+  width: 440px;
+  height: 90px;
+  z-index: 1;
+}
+
+.pot-decor--hat {
+  top: 88px;
+  left: -58px;
+  width: 58px;
+  height: 51px;
+  transform: rotate(-28deg);
+  z-index: 7;
+}
+
+.pot-decor--tree {
+  left: -52px;
+  bottom: -2px;
+  width: 104px;
+  height: 162px;
+  z-index: 7;
+}
+

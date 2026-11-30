@@ -5,6 +5,8 @@ import Creature from "@/components/Creature";
 import CreatureFace from "@/components/CreatureFace";
 import ShareCreatureButton from "@/components/ShareCreatureButton";
 import ShareCardModal from "@/components/ShareCardModal";
+import PotSeasonDecor from "@/components/PotSeasonDecor";
+import { resolveSeason, type Season } from "@/lib/season";
 import {
   derivePositions,
   deriveLabelLevels,
@@ -74,6 +76,12 @@ export default function PotScene({
     setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(timer);
+  }, []);
+
+  // 季節の飾り付け。日付範囲で自動、?season=xmas でプレビュー。
+  const [season, setSeason] = useState<Season | null>(null);
+  useEffect(() => {
+    setSeason(resolveSeason(window.location.search, new Date()));
   }, []);
 
   const [hoveredId, setHoveredId] = useState<number | null>(null);
@@ -187,6 +195,7 @@ export default function PotScene({
         <div className="pot__handle pot__handle--right" aria-hidden="true" />
         <div className="pot__rim-shadow" aria-hidden="true" />
         <div className="pot__wall" aria-hidden="true" />
+        {season && <PotSeasonDecor season={season} />}
 
         <div className="pot__opening">
           <span className="pot__ripple pot__ripple--1" aria-hidden="true" />
