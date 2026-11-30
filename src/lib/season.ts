@@ -1,12 +1,15 @@
 // 季節イベントの飾り付け。日付範囲で自動切り替えし、?season=xmas のように
 // URLで指定すれば期間外でもプレビューできる(デザイン確認用)。
-export type Season = "xmas";
+export type Season = "xmas" | "newyear";
 
-export const SEASON_PARAM_VALUES: readonly Season[] = ["xmas"];
+export const SEASON_PARAM_VALUES: readonly Season[] = ["xmas", "newyear"];
 
 // 月は1始まり。from/toは両端を含む。
 const SEASON_RANGES: { season: Season; from: [number, number]; to: [number, number] }[] = [
   { season: "xmas", from: [12, 15], to: [12, 26] },
+  // 年をまたぐので、年末と年始の2本に分けて持つ。
+  { season: "newyear", from: [12, 29], to: [12, 31] },
+  { season: "newyear", from: [1, 1], to: [1, 7] },
 ];
 
 export function getSeasonByDate(date: Date): Season | null {

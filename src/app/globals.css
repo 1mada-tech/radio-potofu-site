@@ -3837,3 +3837,27 @@ a.episode-tag:hover {
   z-index: 7;
 }
 
+.pot-decor--mochi {
+  top: 92px;
+  left: -62px;
+  width: 54px;
+  height: 54px;
+  transform: rotate(-12deg);
+  z-index: 7;
+}
+
+.pot-decor--kado-left,
+.pot-decor--kado-right {
+  bottom: -2px;
+  width: 80px;
+  height: 124px;
+  z-index: 7;
+}
+
+.pot-decor--kado-left {
+  left: -48px;
+}
+
+.pot-decor--kado-right {
+  right: -40px;
+}
