@@ -3560,6 +3560,11 @@ a.episode-tag:hover {
   border-color: var(--color-green);
 }
 
+.pot-log-item--queue .pot-log-item__label {
+  color: var(--color-ink-soft);
+  border-color: var(--color-ink-soft);
+}
+
 .pot-log-item--melt .pot-log-item__label {
   color: var(--color-accent);
   border-color: var(--color-accent);

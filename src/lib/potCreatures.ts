@@ -1,5 +1,5 @@
 import { pool } from "@/lib/db";
-import { POT_LIFESPAN_DAYS, deriveNameParts, pickAvailableHonorific } from "@/lib/creature";
+import { COMFORTABLE_COUNT, POT_LIFESPAN_DAYS, deriveNameParts, pickAvailableHonorific } from "@/lib/creature";
 
 export type PotCreature = {
   id: number;
@@ -97,7 +97,7 @@ export async function createPotCreature(params: {
   authorName: string;
   poetName?: string;
   poem: string;
-}): Promise<PotCreature | null> {
+}): Promise<(PotCreature & { queued: boolean }) | null> {
   const authorName = params.authorName.trim().slice(0, 50) || null;
   const poetName = params.poetName?.trim().slice(0, 50) || null;
   const poem = params.poem.trim().slice(0, 200);
@@ -124,5 +124,15 @@ export async function createPotCreature(params: {
      FROM inserted c1`,
     [authorName, poetName, poem, honorific],
   );
-  return toCreature(rows[0]);
+  const creature = toCreature(rows[0]);
+
+  // 投入した時点で鍋が手狭(先に入っていてまだ溶けていないキャラが
+  // COMFORTABLE_COUNT匹以上)なら、待機列に並ぶ。PotScene/鍋の記録と同じ判定。
+  const { rows: aheadRows } = await pool.query<{ count: string }>(
+    `SELECT COUNT(*) FROM pot_creatures
+     WHERE created_at < $1::timestamptz
+       AND created_at > $1::timestamptz - interval '${POT_LIFESPAN_DAYS} days'`,
+    [creature.createdAt],
+  );
+  return { ...creature, queued: Number(aheadRows[0].count) >= COMFORTABLE_COUNT };
 }

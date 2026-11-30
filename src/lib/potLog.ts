@@ -1,7 +1,7 @@
-import { deriveName, hashString, makeRng, POT_LIFESPAN_DAYS } from "@/lib/creature";
+import { COMFORTABLE_COUNT, deriveName, hashString, makeRng, POT_LIFESPAN_DAYS } from "@/lib/creature";
 import type { PotCreature } from "@/lib/potCreatures";
 
-export type PotEventType = "enter" | "milestone" | "melt" | "flavor";
+export type PotEventType = "enter" | "queue" | "milestone" | "melt" | "flavor";
 
 export type PotEvent = {
   id: string;
@@ -71,24 +71,50 @@ export function buildPotEvents(creatures: PotCreature[]): PotEvent[] {
   const startedAt = new Date(creatures[0].createdAt).getTime();
   const now = Date.now();
 
+  const meltAtOf = (c: PotCreature) => new Date(c.createdAt).getTime() + POT_LIFESPAN_DAYS * DAY_MS;
+
   creatures.forEach((creature, i) => {
     const count = i + 1;
     const enteredAt = new Date(creature.createdAt).getTime();
     const name = deriveName(creature.poem, creature.createdAt, creature.honorific, creature.entryNumber);
 
+    // 投入された時点で、先に入っていてまだ溶けていないキャラの溶ける時刻(昇順)。
+    // これがCOMFORTABLE_COUNT匹以上なら鍋は手狭なので、待機列に並ぶことになる。
+    // その後、先行キャラが溶けて(待機列に残るぶんが減って)空きが出た時刻に
+    // 繰り上がって鍋に入る。PotSceneのinPot/waitingの分け方と同じ考え方。
+    const aheadMelts = creatures
+      .slice(0, i)
+      .map(meltAtOf)
+      .filter((t) => t > enteredAt)
+      .sort((a, b) => a - b);
+    const queued = aheadMelts.length >= COMFORTABLE_COUNT;
+    const verb = queued ? "待機列に並びました" : "鍋に入りました";
+
     events.push({
       id: `enter-${creature.id}`,
-      type: "enter",
+      type: queued ? "queue" : "enter",
       at: enteredAt,
-      message: `${name}が鍋に入りました`,
+      message: `${name}が${verb}`,
     });
+
+    if (queued) {
+      const promotedAt = aheadMelts[aheadMelts.length - COMFORTABLE_COUNT];
+      if (promotedAt <= now) {
+        events.push({
+          id: `promote-${creature.id}`,
+          type: "enter",
+          at: promotedAt,
+          message: `${name}が待機列から鍋に入りました`,
+        });
+      }
+    }
 
     if (count % MILESTONE_STEP === 0) {
       events.push({
         id: `milestone-${creature.id}`,
         type: "milestone",
         at: enteredAt,
-        message: `${count}匹目、${name}が鍋に入りました！`,
+        message: `${count}匹目、${name}が${verb}！`,
       });
     }
 

@@ -13,6 +13,8 @@ type CreatedCreature = {
   createdAt: string;
   entryNumber: number;
   honorific: string;
+  // 投入時に鍋が満員で、待機列に並んだか。以前の保存データには無いのでoptional。
+  queued?: boolean;
 };
 
 // スマホでは、他アプリ(X/写真アプリ等)に一度切り替えて戻ってくると、
@@ -156,9 +158,12 @@ export default function PotForm({
           <span className="pot-form__posted-face" aria-hidden="true">
             <CreatureFace poem={justPosted.poem} createdAt={justPosted.createdAt} />
           </span>
-          <p className="pot-form__posted-greeting">{deriveGreeting(justPosted.poem)}</p>
+          <p className="pot-form__posted-greeting">
+            {justPosted.queued ? "順番が来るのを待ってるね!" : deriveGreeting(justPosted.poem)}
+          </p>
           <p className="pot-form__posted-message">
-            「{deriveName(justPosted.poem, justPosted.createdAt, justPosted.honorific, justPosted.entryNumber)}」が鍋に入りました。ようこそ!
+            「{deriveName(justPosted.poem, justPosted.createdAt, justPosted.honorific, justPosted.entryNumber)}」が
+            {justPosted.queued ? "待機列に並びました。順番が来たら鍋に入ります。ようこそ!" : "鍋に入りました。ようこそ!"}
           </p>
           <p className="pot-form__posted-hint">
             この子だけの「鍋カード(住民票)」を24時間以内に発行しますので、おひまな際にこのページに戻ってきて受け取ってください。XやInstagramなどでシェアしてもらえるとうれしいです!

@@ -5,6 +5,7 @@ import PotLogFaceTooltip from "@/components/PotLogFaceTooltip";
 
 const EVENT_LABEL: Record<PotEventType, string> = {
   enter: "投入",
+  queue: "待機",
   milestone: "節目",
   melt: "溶け",
   flavor: "経過",
