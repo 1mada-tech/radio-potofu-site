@@ -20,7 +20,7 @@ export default async function DashiList() {
   const goalText =
     totalIssued > GENERATION_CUTOFF
       ? `鍋カード第２次目標発行数：${GENERATION_2_GOAL}（ポケモン第２世代まで）`
-      : `鍋カード第１次目標発行数：${GENERATION_CUTOFF}（ポケモン第１世代）`;
+      : `鍋カード第１次目標発行数：${GENERATION_CUTOFF}（ポケモン第１世代の数）`;
 
   return (
     <section className="pot-log">
