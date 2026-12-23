@@ -65,23 +65,23 @@ export default async function HistoryPage() {
         <div className="history-summary">
           {elapsed && (
             <div className="history-summary__item">
+              <p className="history-summary__label">配信開始から</p>
               <p className="history-summary__number">
                 {elapsed.years}年{elapsed.days}日
               </p>
-              <p className="history-summary__label">配信開始から</p>
             </div>
           )}
           {episodesRes.totalCount > 0 && (
             <div className="history-summary__item">
-              <p className="history-summary__number">{episodesRes.totalCount}</p>
               <p className="history-summary__label">配信回数</p>
+              <p className="history-summary__number">{episodesRes.totalCount}</p>
             </div>
           )}
           {playCount && (
             <div className="history-summary__item">
+              <p className="history-summary__label">再生回数</p>
               <p className="history-summary__number">{playCount.count.toLocaleString("ja-JP")}</p>
-              <p className="history-summary__label">再生回数(ダウンロード含む)</p>
-              <p className="history-summary__note">({playCount.lastUpdated}時点)</p>
+              <p className="history-summary__note">({playCount.lastUpdated}時点・含ダウンロード)</p>
             </div>
           )}
         </div>

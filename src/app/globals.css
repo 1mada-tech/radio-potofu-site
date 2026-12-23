@@ -849,7 +849,7 @@ p.hero__poem-title {
 }
 
 .history-summary__label {
-  margin: 6px 0 0;
+  margin: 0 0 6px;
   font-size: clamp(0.64rem, 2.6vw, 0.78rem);
   color: var(--color-ink-soft);
   /* 「配信回数」等が画面が狭いと文字の途中で折り返ってしまうのを防ぐ。
@@ -859,8 +859,11 @@ p.hero__poem-title {
 }
 
 .history-summary__note {
-  margin: 2px 0 0;
-  font-size: clamp(0.58rem, 2.2vw, 0.68rem);
+  margin: 6px 0 0;
+  /* 「(日付時点・含ダウンロード)」を、スマホでも1行におさめる。
+     3つの項目が横並びなので、画面が狭いほど文字を小さくして、はみ出さないようにする。 */
+  font-size: clamp(0.44rem, 2.2vw, 0.68rem);
+  white-space: nowrap;
   color: var(--color-ink-soft);
   opacity: 0.8;
 }
