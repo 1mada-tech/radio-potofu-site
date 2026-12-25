@@ -1843,7 +1843,7 @@ a.episode-tag:hover {
    1行約34文字・段落間2em / スマホ: 16px・行間2.0)に合わせている。 */
 .note-detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 680px);
+  grid-template-columns: minmax(0, 760px);
   align-items: start;
   gap: 40px;
 }
