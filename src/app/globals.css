@@ -1843,9 +1843,9 @@ a.episode-tag:hover {
    1行約34文字・段落間2em / スマホ: 16px・行間2.0)に合わせている。 */
 .note-detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 620px) 240px;
+  grid-template-columns: minmax(0, 680px);
   align-items: start;
-  gap: 64px;
+  gap: 40px;
 }
 
 .note-detail-layout .page--article {
@@ -1888,12 +1888,8 @@ a.episode-tag:hover {
 }
 
 .note-sidebar {
-  position: sticky;
-  top: 32px;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
-  border-left: 2px solid var(--color-ink);
-  padding-left: 20px;
+  border-top: 2px solid var(--color-ink);
+  padding-top: 20px;
 }
 
 .note-sidebar__heading {
@@ -1942,11 +1938,6 @@ a.episode-tag:hover {
 }
 
 @media (max-width: 860px) {
-  .note-detail-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .note-detail-layout .article__body {
     font-size: 1rem;
   }
@@ -1957,15 +1948,6 @@ a.episode-tag:hover {
 
   .note-detail-layout .article__body h3 {
     font-size: 1.125rem;
-  }
-
-  .note-sidebar {
-    position: static;
-    max-height: none;
-    border-left: none;
-    border-top: 2px solid var(--color-ink);
-    padding-left: 0;
-    padding-top: 20px;
   }
 }
 
