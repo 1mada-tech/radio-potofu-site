@@ -1839,23 +1839,52 @@ a.episode-tag:hover {
   border-bottom: 2px solid var(--color-ink);
 }
 
+/* ひみつノートの読みやすさは note.com の記事ページの実測値(PC: 本文18px・行間2.0・字間標準・
+   1行約34文字・段落間2em / スマホ: 16px・行間2.0)に合わせている。 */
 .note-detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 720px) 260px;
+  grid-template-columns: minmax(0, 620px) 240px;
   align-items: start;
-  gap: 56px;
+  gap: 64px;
 }
 
 .note-detail-layout .page--article {
   max-width: none;
 }
 
+.note-detail-layout .page--article h1 {
+  font-size: clamp(1.25rem, 5.2vw, 2rem);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
 .note-detail-layout .article__body {
-  line-height: 1.85;
+  margin-top: 24px;
+  font-size: 1.125rem;
+  line-height: 2;
+  letter-spacing: 0;
 }
 
 .note-detail-layout .article__body p {
-  margin-bottom: 1.7em;
+  margin-bottom: 2em;
+}
+
+/* エディタが図の前などに入れる空の段落は、余白だけを増やすので表示しない */
+.note-detail-layout .article__body p:empty {
+  display: none;
+}
+
+.note-detail-layout .article__body h3 {
+  display: block;
+  margin: 2.2em 0 0.9em;
+  padding: 0;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
 }
 
 .note-sidebar {
@@ -1916,6 +1945,18 @@ a.episode-tag:hover {
   .note-detail-layout {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .note-detail-layout .article__body {
+    font-size: 1rem;
+  }
+
+  .note-detail-layout .article__body p {
+    margin-bottom: 1.9em;
+  }
+
+  .note-detail-layout .article__body h3 {
+    font-size: 1.125rem;
   }
 
   .note-sidebar {
